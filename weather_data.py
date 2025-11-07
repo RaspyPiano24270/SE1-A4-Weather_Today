@@ -9,12 +9,10 @@ class WeatherData(Subject):
         self._humidity: float = 0.0
         self._pressure: float = 0.0
 
-        # NEW fields
         self._wind: float = 0.0
         self._dew_point: float = 0.0
         self._uv_index: float = 0.0
 
-    # Subject methods
     def register_observer(self, o: Observer) -> None:
         self._observers.append(o)
 
@@ -25,23 +23,17 @@ class WeatherData(Subject):
             pass
 
     def notify_observers(self) -> None:
-        # Keep original push signature (temp, humidity, pressure)
         for obs in list(self._observers):
             obs.update(self._temperature, self._humidity, self._pressure)
 
     def measurements_changed(self) -> None:
         self.notify_observers()
 
-    # ORIGINAL-style update (backward compatible)
     def set_measurements(self, temperature: float, humidity: float, pressure: float,
                          *, wind: Optional[float] = None,
-                         dew_point: Optional[float] = None,
-                         uv_index: Optional[float] = None) -> None:
-        """
-        Usage:
-          set_measurements(t, h, p)                    # legacy 3-arg
-          set_measurements(t, h, p, wind=..., dew_point=..., uv_index=...)  # extended
-        """
+                        dew_point: Optional[float] = None,
+                        uv_index: Optional[float] = None) -> None:
+
         self._temperature = temperature
         self._humidity = humidity
         self._pressure = pressure
@@ -55,7 +47,6 @@ class WeatherData(Subject):
 
         self.measurements_changed()
 
-    # Pull getters (old + new)
     def get_temperature(self) -> float: return self._temperature
     def get_humidity(self) -> float: return self._humidity
     def get_pressure(self) -> float: return self._pressure
